@@ -1,0 +1,456 @@
+<!-- === index.html المعدل === -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قائمة طعام مطعم الساحة</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- زر تقييم ثابت -->
+<div id="rate-btn" onclick="openRating()">⭐</div>
+
+<div class="menu-container">
+
+    <header class="header">
+        <div class="logo">
+            <div class="logo-circle">ALSAHA RESTURANT</div>
+            <h1>الأقسام الرئيسية للأطباق</h1>
+        </div>
+    </header>
+
+    <div class="categories-slider">
+        <div class="category" onclick="openMenu('c1')">الفطور الصباحي</div>
+        <div class="category" onclick="openMenu('c2')">الشوربات</div>
+        <div class="category" onclick="openMenu('c3')">السلطات</div>
+        <div class="category" onclick="openMenu('c4')">المقبلات الباردة</div>
+        <div class="category" onclick="openMenu('c5')">المقبلات الساخنة</div>
+        <div class="category" onclick="openMenu('c6')">الساندويش</div>
+        <div class="category" onclick="openMenu('c7')">البيتزا والباستا</div>
+        <div class="category" onclick="openMenu('c8')">فرن uptown</div>
+        <div class="category" onclick="openMenu('c9')">الدجاج</div>
+        <div class="category" onclick="openMenu('c10')">اللحوم</div>
+        <div class="category" onclick="openMenu('c11')">الشرحات</div>
+        <div class="category" onclick="openMenu('c12')">الأسماك</div>
+        <div class="category" onclick="openMenu('c13')">وجبات مشاوي</div>
+        <div class="category" onclick="openMenu('c14')">مشاوي على المنقل</div>
+        <div class="category" onclick="openMenu('c15')">مشاوي بالصينية</div>
+        <div class="category" onclick="openMenu('c16')">المشروبات الساخنة</div>
+        <div class="category" onclick="openMenu('c17')">الميلك شيك</div>
+        <div class="category" onclick="openMenu('c18')">المشروبات الباردة</div>
+        <div class="category" onclick="openMenu('c19')">الكوكتيلات</div>
+        <div class="category" onclick="openMenu('c20')">الآيس</div>
+        <div class="category" onclick="openMenu('c21')">الغراب</div>
+        <div class="category" onclick="openMenu('c22')">الصودا</div>
+        <div class="category" onclick="openMenu('c23')">البوظة</div>
+        <div class="category" onclick="openMenu('c24')">الحلويات</div>
+        <div class="category" onclick="openMenu('c25')">الكريب</div>
+        <div class="category" onclick="openMenu('c26')">سلطات الفواكه</div>    </div>
+
+    
+
+</div>
+
+<script>
+const sections = {
+  "c1": {name:"الفطور الصباحي", items:[
+    {img:"https://via.placeholder.com/150", title:"فلافل ", price:"25,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"فول ( زيتب - لبن ) ", price:"22,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"فتة حمص ", price:"18,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"بيض أومليت ", price:"20,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"تشكيلة معجنات  ", price:"20,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"دفة حواضر 6 أنواع   ", price:"20,000 ل.س"}
+
+
+  ]},
+  "c2": {name:"الشوربات", items:[
+    {img:"https://via.placeholder.com/150", title:" عدس", price:"20,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"بصل ", price:"25,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"كريم ", price:"22,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"خضار ", price:"22,000 ل.س"},
+
+  ]},
+  "c3": {name:"السلطات", items:[
+    {img:"https://via.placeholder.com/150", title:"تبولة - جرجير - فتوش", price:"20,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"ملفوف  -شرقية - أرمنية", price:"18,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"سيزر دجاج  ", price:"22,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"سلطة ريكفورد  ", price:"22,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"فتوش باذنجان ", price:"22,000 ل.س"}
+
+  ]},
+  "c4": {name:"المقبلات الباردة", items:[
+    {img:"https://via.placeholder.com/150", title:"دفة مقبلات 6 صحون ", price:"20,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:" كبيس", price:"20,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"كريم توم ", price:"20,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"حمص ", price:"20,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"متبل ", price:"20,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"بابا غنوج ", price:"20,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"محمرة ", price:"20,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"كشكة ", price:"20,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"متبل راهب ", price:"20,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"مسقعة ", price:"20,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"حراق اصبعو ", price:"20,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"أكلات زيت موسمية ", price:"20,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:" دفة كبة نية  ", price:"20,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"دفة هبرة نية   ", price:"20,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"دفة يالانجي ", price:"22,000 ل.س"}
+  ]},
+  "c5": {name:"المقبلات الساخنة", items:[
+    {img:"https://via.placeholder.com/150", title:"برك سبانخ ", price:"25,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"برك جبنة ", price:"25,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"برك لحمة ", price:"25,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"كبة حميص ", price:"25,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"كبة مشوية - صاجية ", price:"25,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"مسخن أردني 4 قطع ", price:"25,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"جوانح جاج 5 قطع ", price:"25,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"باربكيو بوفالو- خردل - أعشاب ", price:"25,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"قانف بالفخارة ", price:"25,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"سودة جاج ", price:"25,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"مفركة فطر ", price:"25,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"مع الليمون والبقدونس ", price:"25,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"حمص باللحمة ", price:"25,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"بطاطا حرة ", price:"25,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"بطاطا ودجر بالشيدر ", price:"25,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"مفركة فطر لحمة ", price:"25,000 ل.س"},
+  ]},
+  "c6": {name:"الساندويش", items:[
+    {img:"https://via.placeholder.com/150", title:"كريسبي ", price:"18,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"شاورما دجاج ", price:"18,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"برغر لحمة ", price:"18,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"برغر دجاج ", price:"18,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"فاهيتا ", price:"20,000 ل.س"}
+  ]},
+  "c7": {name:"البيتزا والباستا", items:[
+    {img:"https://via.placeholder.com/150", title:"مارغريتا ", price:"30,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"الفصول الأربعة ", price:"30,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:" لحومات باردة", price:"30,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"الأجبان الاربعة ", price:"30,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"بيتزا دجاج مع الباستا ", price:"30,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"بيتزا روكا ", price:"30,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"بيتزا ارابياتا ", price:"30,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"فيتوتشيني الفريدو ", price:"30,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"فيتوتشيني الفونجي ", price:"30,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:" اسباغيتي بولونيز", price:"30,000 ل.س"}
+
+  ]},
+  "c8": {name:"فرن UPTOWN", items:[
+    {img:"https://via.placeholder.com/150", title:"اسطنبولي ", price:"5,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:" بيدا سجق مع قشقوان", price:"5,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:" بيدا مكسيكي", price:"5,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"بيدا سبانخ (قشقوان - سادة) ", price:"5,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:" بيدا قشقوان مع شيدر", price:"5,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:" صفيحة شامية 6 أقراص (بندورة - لبن)", price:"5,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"مجرمشة 5 أقراص (سادة - مع خضار) ", price:"5,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"شرحات على العجين ", price:"5,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"لبناني ( زعتر - قشقوان - خضار) ", price:"5,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:" جبنة بلدية مع بقدونس", price:"5,000 ل.س"},
+  ]},
+
+  "c9": {name:"الدجاج", items:[
+    {img:"https://via.placeholder.com/150", title:"شرحات دجاج مكسيكي ", price:"35,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"دجاج ترياكي ", price:"35,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"كريسبي  ", price:"35,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"وجبة زنجر ", price:"35,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:" تشيكن الاكييف", price:"35,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:" شيش ع الغربال", price:"35,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"شيش بالفخارة ( بروفيشنال - فطر - خضار)   ", price:"35,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:" اسكالوب بانية", price:"35,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:" اسكالوب  ( براتان - ميلانيز)", price:"35,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"شرحات دجاج مع صوص (الفطر - الباربكيو - الخردل - الليمون) ", price:"35,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"فاهيتا تشيكن  ", price:"35,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:" كوردن بلو", price:"35,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:" دجاج فيينا ", price:"35,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"دجاج بالكاجو كع الرز ", price:"32,000 ل.س"}
+  ]},
+  "c10": {name:"اللحوم", items:[
+    {img:"https://via.placeholder.com/150", title:"تندرلون فيليه تقدم الوجبات مع بطاطا ودجز والسوتيه أو الارز الابيض مع صوص( الفطر - الوافر ....الروكفورد)   ", price:"50,000 ل.س"}
+  ]},
+  "c11": {name:"الشرحات", items:[
+    {img:"https://via.placeholder.com/150", title:" شرحات مطفاية بالفخارة  ", price:"35,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:" فاهيتا لحمة", price:"35,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"بيف استراغنوف ", price:"35,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:" بيف بابريكا", price:"35,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"بيف تبنياكي مع الرز بالخضار ", price:"35,000 ل.س"}
+
+  ]},
+  "c12": {name:"الأسماك", items:[
+    {img:"https://via.placeholder.com/150", title:"فيليه سمك مع صوص ( الليمون - الأعشاب - الصوص الحار) ", price:"40,000 ل.س"}
+  ]},
+  "c13": {name:"وجبات مشاوي", items:[
+  {img:"https://via.placeholder.com/150", title:"شقف", price:"30,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"مشاوي مشكلة", price:"30,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"كباب بأنواعه (شامي - حلبي- باذنجان)", price:"30,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"كبة على السيخ", price:"30,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"شيش طاووق ", price:"30,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"جوانح مشوية", price:"30,000 ل.س"}
+  ]},
+  "c14": {name:"مشاوي على المنقل", items:[
+  {img:"https://via.placeholder.com/150", title:"سوده غنم(مشوية على المنقل)", price:"30,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"منقل مشاوي غنم", price:"30,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"منقل كباب تركي", price:"30,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"منقل دجاج مشكل", price:"30,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"منقل فروج مشوي", price:"30,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"فخاد مشوية 4 قطع", price:"30,000 ل.س"}
+
+  
+  ]},
+  "c15": {name:"مشاوي بالصينية", items:[
+    {img:"https://via.placeholder.com/150", title:" صينية كباب هندي", price:"35,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"لحمة بالصحن( طحينة - بندورة)  ", price:"35,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"نخاع مع سناسل ", price:"35,000 ل.س"}
+
+  ]},
+  "c16": {name:"المشروبات الساخنة", items:[
+    {img:"https://via.placeholder.com/150", title:"شاي بأنواعه ( أحمر - أخضر) ", price:"10,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:" شاي خمير ( زهورات - ليمونية ) ", price:"10,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:" كمون وليمون", price:"10,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:" قهوة تركي", price:"10,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:" قهوة دبل", price:"10,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"اسبريسو ( كلاسيك - كومبانيا- نسلة - مكياتو) ", price:"10,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"كابتشينو ", price:"10,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:" نسكافيه تلاتة بواحد ", price:"10,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:" نسكافيه بلاك ", price:"10,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"نسكافيه مع  حليب ", price:"10,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"كوفي لاتيه ", price:"10,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"كوفي موكا ", price:"10,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:" كراميل كوفي", price:"10,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"جي لاتيه ", price:"10,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"هزل توفي ", price:"10,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:" سنيكرز لاتيه", price:"10,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:" هوت شوكليت كلاسيك (بندق - نعنع - فانيل - مارشميلو)", price:"10,000 ل.س"}
+
+  ]},
+  "c17": {name:"الميلك شيك", items:[
+  {img:"https://via.placeholder.com/150", title:" ميلك شيك ( شوكلا - فريز - فانيل )", price:"10,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"موز", price:"7,000 ل.س"} ,
+    {img:"https://via.placeholder.com/150", title:"أوريو", price:"7,000 ل.س"} ,
+    {img:"https://via.placeholder.com/150", title:"براونيز", price:"7,000 ل.س"} ,
+    {img:"https://via.placeholder.com/150", title:"تشيز كيك", price:"7,000 ل.س"} ,
+    {img:"https://via.placeholder.com/150", title:"بلو", price:"7,000 ل.س"} ,
+    {img:"https://via.placeholder.com/150", title:"باونتي", price:"7,000 ل.س"}
+
+     ]},
+  "c18": {name:"المشروبات الباردة", items:[
+  {img:"https://via.placeholder.com/150", title:"برتقال ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"ليمون ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"منغا ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"توت ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"أناناس ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"فريز ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"كيوي ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"دراق ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"عصير موهيتو ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"عصير موسمي( بطيخ أحمر - أصفر - رمان - دراق) ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"مياه معدنية كبيرة  ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:" كولا بأنواعها ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"سفن أب مع غراندين ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"مشروبات طاقة ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"بيرة بأنواعها ( بدون كحول) ", price:"10,000 ل.س"}
+  ]},
+  "c19": {name:"الكوكتيلات", items:[
+  {img:"https://via.placeholder.com/150", title:" أفوكادو", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"موز وحليب ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"موز وحليب مع شوكولا فريز ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"موز وحليب وعسل ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"موز وبرتقال ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"فواكه ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"بولو ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"جمايكا ( بدون كحول) ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"بلو كولادا ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"بينا كولادا ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"دايت كوكتيل ", price:"10,000 ل.س"},
+
+    {img:"https://via.placeholder.com/150", title:"مانجم بيري", price:"7,000 ل.س"}  ]},
+  "c20": {name:"الآيس", items:[
+  {img:"https://via.placeholder.com/150", title:"آيس تي بأنواعها ( فريز - ليمون - دراق - فواكه-توت) ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:" آيس كوفي ( كراميل - شوكلا -وايت)", price:"10,000 ل.س"}
+  ]},
+  "c21": {name:"الغراب", items:[
+  {img:"https://via.placeholder.com/150", title:" موكا", price:"10,000 ل.س"},  
+  {img:"https://via.placeholder.com/150", title:" كراميل", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:" أوريو", price:"10,000 ل.س"},
+
+    {img:"https://via.placeholder.com/150", title:"اريس كريسبي", price:"7,000 ل.س"}  ]},
+  "c22": {name:"الصودا", items:[
+  {img:"https://via.placeholder.com/150", title:" بلو مينتو", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:" غرين ابل", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:" موهيتو", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:" غرين لاين ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"ميكس فروت ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"أبل باي  ", price:"10,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"سي بريز", price:"7,000 ل.س"}
+  ]},
+  "c23": {name:"البوظة", items:[
+  {img:"https://via.placeholder.com/150", title:" شوكولا مو", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:" بوظة مشكلة", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"بوظة عربي ", price:"10,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"بوظة بنانا سبليت", price:"7,000 ل.س"}  ]},
+  "c24": {name:"الحلويات", items:[
+  {img:"https://via.placeholder.com/150", title:"براونينز مع ايس كريم ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"تشيز كيك ", price:"10,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"كيك مشكل", price:"7,000 ل.س"}
+  ]},
+  "c25": {name:"الكريب", items:[
+  {img:"https://via.placeholder.com/150", title:" كريب شوكلا ( بيضاء - سوداء)", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:" كريب رول بنانا ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"كريب فيتوتشيني ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"كريب فواكه ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:" كريب تفاح وقرفة", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:" كريب أوريو", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:" كريب براونيز", price:"10,000 ل.س"},
+    {img:"https://via.placeholder.com/150", title:"كريب لوتس", price:"7,000 ل.س"} 
+     ]},
+  "c26": {name:"سلطات الفواكه", items:[
+  {img:"https://via.placeholder.com/150", title:" توتي فروتي", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:" نوتيلا ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:" كرانشي ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:"استوائية  ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:" مكسرات ", price:"10,000 ل.س"},
+  {img:"https://via.placeholder.com/150", title:" سنيكرز", price:"7,000 ل.س"}  ]}
+};
+
+// إنشاء النوافذ المنبثقة لكل قسم
+for(const id in sections){
+  const section = sections[id];
+  const popup = document.createElement("div");
+  popup.className = "menu-popup";
+  popup.id = id;
+  popup.innerHTML = `
+    <div class="menu-header">
+        <span>${section.name}</span>
+        <button class="close-btn" onclick="closeMenu('${id}')">×</button>
+    </div>
+    <div class="slider-container">
+        <button class="slide-btn left" onclick="slide('${id}','left')">‹</button>
+        <div class="horizontal-slider" id="slider-${id}">
+            ${section.items.map(item=>`
+            <div class="item">
+                <img src="${item.img}" alt="">
+                <h3>${item.title}</h3>
+                <p>${item.price}</p>
+            </div>`).join("")}
+        </div>
+        <button class="slide-btn right" onclick="slide('${id}','right')">›</button>
+    </div>
+  `;
+  document.body.appendChild(popup);
+}
+
+// فتح وغلق النوافذ
+function openMenu(id){ document.getElementById(id).style.display="block"; }
+function closeMenu(id){ document.getElementById(id).style.display="none"; }
+
+// دالة السلايدر
+function slide(id, direction){
+  const slider = document.getElementById(`slider-${id}`);
+  const scrollAmount = 200; 
+  if(direction === 'left'){
+    slider.scrollBy({left:-scrollAmount, behavior:'smooth'});
+  } else {
+    slider.scrollBy({left:scrollAmount, behavior:'smooth'});
+  }
+}
+
+let selectedRating = 0;
+
+function openRating() {
+    document.getElementById("rating-overlay").style.display = "flex";
+}
+
+function closeRating() {
+    document.getElementById("rating-overlay").style.display = "none";
+}
+
+function rate(num) {
+    selectedRating = num;
+    const stars = document.querySelectorAll(".stars span");
+    stars.forEach((star, index) => {
+        star.classList.toggle("active", index < num);
+    });
+}
+
+function submitRating() {
+    alert("✓ شكراً لتقييمك!\nالتقييم: " + selectedRating + " نجوم");
+    closeRating();
+}
+
+/* —————— خلفية الجزيئات الذهبية —————— */
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+function createParticles() {
+    particles = [];
+    for (let i = 0; i < 80; i++) {
+        particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            s: Math.random() * 3 + 1,
+            v: Math.random() * 0.7 + 0.3
+        });
+    }
+}
+createParticles();
+
+function animateParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "rgba(212, 175, 55, 0.8)";
+
+    for (let p of particles) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.s, 0, Math.PI * 2);
+        ctx.fill();
+
+        p.y += p.v;
+        if (p.y > canvas.height) {
+            p.y = 0;
+            p.x = Math.random() * canvas.width;
+        }
+    }
+
+    requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+</script>
+<!-- زر التقييم العائم -->
+<div class="rating-button" onclick="openRating()">
+    ★ تقييم
+</div>
+
+<!-- نافذة التقييم -->
+<div id="rating-overlay">
+    <canvas id="particles"></canvas>
+
+    <div class="rating-modal">
+        <h2>نقدّر رأيك</h2>
+        <p>قم بتقييم تجربتك في مطعم الساحة</p>
+
+        <div class="stars">
+            <span onclick="rate(1)">★</span>
+            <span onclick="rate(2)">★</span>
+            <span onclick="rate(3)">★</span>
+            <span onclick="rate(4)">★</span>
+            <span onclick="rate(5)">★</span>
+        </div>
+
+        <textarea id="ratingText" placeholder="اكتب ملاحظاتك (اختياري)"></textarea>
+
+        <button class="send-rating" onclick="submitRating()">إرسال التقييم</button>
+        <button class="close-rating" onclick="closeRating()">إغلاق</button>
+    </div>
+</div>
+
+
+
+</body>
+</html>
